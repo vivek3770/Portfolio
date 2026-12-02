@@ -1,109 +1,59 @@
 import React, { useState, useRef, useEffect } from 'react';
-
-// Knowledge base about Vivek Kumar
-const KB = {
-  skills: [
-    'Python', 'Java', 'JavaScript', 'C',
-    'PyTorch', 'TensorFlow', 'Scikit-Learn', 'LightGBM', 'YOLOv8', 'OpenCV',
-    'LangGraph', 'LangChain', 'ChromaDB', 'RAG', 'Gemini API', 'Claude API',
-    'FastAPI', 'Node.js', 'Express', 'REST APIs',
-    'MongoDB', 'MySQL', 'PostgreSQL',
-    'Docker', 'Git', 'GitHub', 'Postman', 'Vercel',
-    'React', 'HTML', 'CSS',
-  ],
-  projects: [
-    {
-      name: 'CodeMind IDE',
-      desc: 'A full-stack AI-powered coding IDE with Docker sandboxed code execution, RAG-based documentation retrieval, and a LangGraph multi-agent debugger that autonomously fixes runtime errors.',
-      tech: ['Python', 'FastAPI', 'LangGraph', 'Docker', 'ChromaDB', 'React'],
-    },
-    {
-      name: 'SafeOps AI',
-      desc: 'Multi-agent AI copilot for DevOps security. Monitors infra logs, detects anomalies, classifies threats, and auto-generates remediation commands using stateful LangGraph execution.',
-      tech: ['Python', 'LangGraph', 'LangChain', 'YOLOv8', 'FastAPI', 'MongoDB'],
-    },
-    {
-      name: 'Multimodal Price Predictor',
-      desc: 'Amazon ML Challenge entry achieving Top 20% nationally. Fuses BERT text embeddings + CNN image vectors in a dual-tower architecture with LightGBM ensemble for product pricing.',
-      tech: ['PyTorch', 'BERT', 'ResNet', 'LightGBM', 'Scikit-Learn', 'Python'],
-    },
-  ],
-  certs: [
-    'Oracle Cloud AI Foundations Associate (2025)',
-    'DRDO & NIT Delhi MLOps Residency (2025)',
-    'Amazon ML Challenge Top 20% (2025)',
-    'Mastering OOPs with Python — Infosys Springboard (2024)',
-    'Machine Learning Specialist — Simplilearn (2024)',
-  ],
-  contact: {
-    email: 'vivekku9873@gmail.com',
-    github: 'github.com/vivekku9873',
-    location: 'Delhi, India',
-    college: 'Ajay Kumar Garg Engineering College (AKGEC), B.Tech CSE 2023–2027',
-  },
-};
+import { Bot, Send, X } from './Icons';
 
 const respond = (input) => {
   const q = input.toLowerCase().trim();
-
   if (!q) return null;
 
   if (/^(hi|hello|hey|hola|namaste|sup)/.test(q)) {
-    return "Hey there! 👋 I'm Vivek's AI assistant. Ask me anything about his skills, projects, education, certifications, or how to get in touch!";
+    return "Hey there! 👋 I'm Vivek's AI assistant. Ask me about his **CodeMind paper**, **projects** (CodeMind, SafeOps AI, AgentDebate), **experience**, **skills**, or how to contact him!";
   }
   if (/who (are you|is this|is vivek)/.test(q) || q === 'about') {
-    return "Vivek Kumar is an AI/ML Engineer & Backend Architect studying B.Tech CSE at AKGEC (2023–2027). He specializes in building agentic AI systems, training deep learning models, and architecting scalable backends with FastAPI and Docker.";
+    return "Vivek Kumar is a B.Tech CSE student (2023–2027) at AKGEC, Ghaziabad specializing in **AI/ML, Generative AI, Agentic AI Workflows, and Backend Development**. He's the first author of an accepted conference paper on CodeMind, Top 20% in the Amazon ML Challenge 2025 (80,000+ participants), and has solved 400+ DSA problems.";
+  }
+  if (/paper|publish|publication|research|devign|roc|auc|leakage/.test(q)) {
+    return "**CodeMind Research Paper** (First Author, accepted for presentation on 12 Dec 2026):\n• Co-authors: S. Jaiswal, S. Pandey, V. K. Shukla & A. Kumar.\n• Built a leakage-free CodeBERT + RAG engine (21,984 functions, 768-d embeddings) achieving **61.44% ROC-AUC** across 6 detectors at **7.9 ms/function** on a Tesla T4.\n• Cleaned Devign to **27,163 functions** with commit-grouped splits, revealing TF-IDF leakage (accuracy dropped from 61.06% to 51.32%).";
+  }
+  if (/experience|intern|training|campus|codesoft|inamigos|work history/.test(q)) {
+    return "Vivek's experience includes:\n• **Campus Sutras** — Generative AI Training (Jun–Jul 2026): 40-hr ML/DL/NLP/LLM/RAG/Agentic AI program using PyTorch, TensorFlow, LangChain & LangGraph.\n• **InAmigos Foundation** — AI Web Development Intern (Jun 2026): Built healthcare & NGO websites with Lovable, Wix & Figma Sites.\n• **CodeSoft** — Data Science Intern (Jul–Aug 2025): Built Pandas/scikit-learn ML pipelines and evaluated Random Forest & XGBoost models.";
   }
   if (/skill|tech|stack|language|tool|framework|know/.test(q)) {
-    return `Vivek's tech stack spans:\n• AI/ML: PyTorch, TensorFlow, LightGBM, OpenCV, Scikit-Learn, Hugging Face\n• GenAI: LangGraph, LangChain, ChromaDB, RAG, Gemini/Claude APIs\n• Backend: FastAPI, Node.js / Express (Familiar), MongoDB, MySQL, REST APIs\n• Languages: Python, Java, JavaScript, C\n• Tools: Docker, Git, GitHub, Postman, Vercel`;
+    return "Vivek's stack spans:\n• **AI/ML**: PyTorch, Scikit-learn, TensorFlow, CodeBERT, XGBoost, LightGBM, Hugging Face Transformers, NLP, YOLOv8, OpenCV, NetworkX\n• **GenAI & Agents**: LLMs, RAG, LangGraph, LangChain, ChromaDB, Gemini API, Embeddings, Prompt Engineering, Model Evaluation\n• **Languages**: Python, Java, C, SQL, JavaScript\n• **Backend & DB**: FastAPI, REST APIs, WebSockets, React, PostgreSQL, MongoDB, MySQL, SQLite, Postman\n• **Cloud & DevOps**: AWS (Lambda, S3), Docker, Git, GitHub, HF Spaces, Render, Vercel\n• **Core CS**: DSA (400+ solved), OOP, DBMS, Operating Systems, Computer Networks";
   }
-  if (/project|build|work|creat/.test(q)) {
-    return `Here are Vivek's 3 core projects:\n\n1. **CodeMind IDE** — AI-powered coding IDE with Docker sandboxes and LangGraph auto-debugger\n2. **SafeOps AI** — Multi-agent DevOps security copilot for anomaly detection\n3. **Multimodal Price Predictor** — Amazon ML Challenge, Top 20% nationally (BERT + CNN + LightGBM)`;
+  if (/project|build|creat/.test(q)) {
+    return "Vivek's 4 flagship projects:\n1. **CodeMind** — Full Stack Agentic IDE + CodeBERT/RAG vulnerability detector & Docker sandbox\n2. **SafeOps AI** — Multi-Agent Industrial Safety Platform (5 LangGraph agents, YOLOv8, LSTM, NetworkX, OISD/OSHA RAG)\n3. **AgentDebate** — Real-time Multi-Agent LLM Debate & 5-dim Gemini Judge via WebSockets\n4. **Multimodal Price Predictor** — Amazon ML Challenge Top 20% (BERT + ResNet + LightGBM)";
   }
   if (/codemind|ide/.test(q)) {
-    return `**CodeMind IDE** is Vivek's flagship project — a full-stack AI coding environment featuring Docker sandboxed execution, RAG-based doc retrieval (ChromaDB + LangChain), and a LangGraph multi-agent debugger that auto-fixes runtime errors. Built with FastAPI + React.`;
+    return "**CodeMind** (`github.com/vivek3770/CodeMind`) is an AI-powered web IDE built with FastAPI, React, Gemini 2.5 Flash, CodeBERT + RAG, SQLite, and Docker. It features code review, vulnerability analysis, cyclomatic/Halstead complexity metrics, Docker-isolated execution, a line-by-line Python tracer, and 14 algorithm visualizers.";
   }
-  if (/safeops|security|devops|copilot/.test(q)) {
-    return `**SafeOps AI** is a multi-agent security copilot for DevOps. It uses LangGraph state graphs to monitor infrastructure logs, detect anomalies with YOLOv8, classify threat severity, and auto-generate remediation commands — all autonomously.`;
+  if (/safeops|safety|industrial|hazard|osha|oisd/.test(q)) {
+    return "**SafeOps AI** (`github.com/SafeOps-AI-Org`) is a multi-agent industrial safety copilot orchestrating 5 LangGraph agents. It integrates YOLOv8 visual hazard detection, a PyTorch LSTM autoencoder for anomaly forecasting, a NetworkX operational conflict graph, and sub-second FastAPI RAG protocols grounded in OISD & OSHA standards.";
+  }
+  if (/debate|agentdebate|judge|websocket/.test(q)) {
+    return "**AgentDebate** orchestrates two LLM-based Pro/Con debaters and an independent Gemini judge across configurable opening, rebuttal, and closing phases with real-time WebSocket token streaming, multi-provider retry/fallback, and 5-dimensional scoring (logic, evidence, rhetoric, rebuttal strength, clarity).";
   }
   if (/amazon|price|predict|ml challenge|multimodal/.test(q)) {
-    return `**Multimodal Price Predictor** — Vivek's Amazon ML Challenge entry. Ranked Top 20% nationally among 80,000+ teams. Uses a dual-tower architecture fusing BERT text embeddings + ResNet image vectors with a LightGBM ensemble regressor.`;
+    return "**Multimodal Price Predictor** (`github.com/vivek3770/Amazon_ML_Challenge`) placed **Top 20% among 80,000+ participants** in the Amazon ML Challenge 2025 using a dual-tower BERT + ResNet architecture fused with a LightGBM ensemble.";
   }
-  if (/cert|certif|oracle|drdo|infosys|simplilearn/.test(q)) {
-    return `Vivek's certifications:\n• Oracle Cloud AI Foundations Associate (2025)\n• DRDO & NIT Delhi MLOps Residency (2025)\n• Amazon ML Challenge Top 20% (2025)\n• OOPs with Python — Infosys Springboard (2024)\n• ML Specialist — Simplilearn (2024)`;
+  if (/cert|certif|oracle|infosys|simplilearn/.test(q)) {
+    return "Vivek's verified certifications:\n• **Oracle Cloud Infrastructure Certified AI Foundations Associate** (Jun 2026)\n• **Learn AI with TensorFlow** — Infosys Springboard (Apr 2026)\n• **Mastering OOPs with Python** — Infosys Springboard (Apr 2026)\n• **Machine Learning Using Python** — Simplilearn (Jan 2026)";
   }
   if (/educat|college|university|akgec|degree|cgpa|gpa/.test(q)) {
-    return `Vivek is pursuing B.Tech in Computer Science at Ajay Kumar Garg Engineering College (AKGEC), Ghaziabad — Class of 2027. Current CGPA: 7.75/10.`;
+    return "Vivek is pursuing a **B.Tech in Computer Science & Engineering** at Ajay Kumar Garg Engineering College (AKGEC), Ghaziabad (2023–2027) with a **7.75 / 10.0 CGPA**.";
   }
-  if (/leetcode|dsa|compet|problem|algo|java/.test(q)) {
-    return `Vivek has solved 400+ DSA problems in Java across LeetCode and CodeChef. He's in the Top 10% on competitive programming contests with strong expertise in graph theory, dynamic programming, and algorithmic complexity.`;
-  }
-  if (/contact|email|reach|hire|work with|freelanc/.test(q)) {
-    return `You can reach Vivek at:\n📧 vivekku9873@gmail.com\n🐙 github.com/vivekku9873\n📍 Delhi, India\n\nHe's open to full-time roles, freelance AI projects, and research collaborations!`;
-  }
-  if (/langgraph|langchain|agent|rag|chromadb/.test(q)) {
-    return `Vivek specializes in **Agentic AI** — building stateful multi-agent systems using LangGraph execution graphs, LangChain tools, ChromaDB vector stores, and RAG pipelines. His systems are designed for autonomous task planning, self-debugging, and memory-aware workflows.`;
-  }
-  if (/docker|contain|sandbox/.test(q)) {
-    return `Vivek has deep experience with Docker for building secure containerized sandboxes — especially in CodeMind IDE where untrusted user code runs inside isolated Docker runtimes with resource limits and network restrictions.`;
-  }
-  if (/fastapi|backend|api|microserv/.test(q)) {
-    return `Vivek builds high-performance async backends using FastAPI, MongoDB, and REST APIs. His architecture focuses on clean separation of concerns, async I/O for ML inference pipelines, and Docker-based deployment.`;
+  if (/leetcode|dsa|compet|problem|algo|codechef/.test(q)) {
+    return "Vivek has solved **400+ DSA problems** across **LeetCode** (`leetcode.com/u/Vivekk_01`) and **CodeChef** (`codechef.com/users/tower_resin_11`), with strong command over graphs, dynamic programming, trees, and OOP.";
   }
   if (/drdo|nit delhi|residency|defense/.test(q)) {
-    return `In 2025, Vivek completed a prestigious 5-day residency at **DRDO & NIT Delhi** focused on MLOps and Agentic AI for defense computing. This involved production deployment strategies for sensitive AI workloads.`;
+    return "Vivek completed a **5-day residency with DRDO & NIT Delhi** focused on Agentic AI and MLOps architectures for Defense Computing.";
   }
-  if (/thank|thanks|cool|nice|great|awesome/.test(q)) {
-    return "You're welcome! 😊 Feel free to ask me anything else about Vivek. You can also scroll down to the Contact section to reach him directly!";
+  if (/contact|email|phone|reach|hire|work with|freelanc/.test(q)) {
+    return "You can reach Vivek directly:\n📧 **vivekku9873@gmail.com**\n📱 **+91 7982491558**\n🐙 **github.com/vivek3770**\n💼 **linkedin.com/in/vivek-kumar-aieng**\n📍 Delhi NCR, India";
   }
-  if (/bye|goodbye|see you|later/.test(q)) {
-    return "Goodbye! Feel free to chat anytime. You can always reach Vivek at vivekku9873@gmail.com 👋";
-  }
-
-  return `I'm not sure about that specifically, but I can tell you about Vivek's **skills**, **projects**, **certifications**, **education**, or **contact info**. What would you like to know?`;
+  return "I can tell you about Vivek's **CodeMind paper**, **projects** (CodeMind, SafeOps AI, AgentDebate), **experience**, **skills**, **certifications**, or **contact info**. What would you like to explore?";
 };
 
-const SUGGESTIONS = ['Skills', 'Projects', 'Certifications', 'Contact', 'CodeMind IDE', 'About Vivek'];
+const SUGGESTIONS = ['CodeMind Paper', 'Projects', 'Experience', 'Skills', 'Certifications', 'Contact'];
 
 const Chatbot = () => {
   const [open, setOpen] = useState(false);
@@ -111,7 +61,7 @@ const Chatbot = () => {
     {
       id: 1,
       role: 'bot',
-      text: "Hi! I'm Vivek's AI assistant 🤖\nAsk me about his skills, projects, certifications, or how to reach him!",
+      text: "Hi! I'm Vivek's AI assistant.\nAsk me about his **research paper**, **multi-agent projects**, **internships**, or **tech stack**!",
     },
   ]);
   const [input, setInput] = useState('');
@@ -132,20 +82,20 @@ const Chatbot = () => {
   }, [messages, thinking]);
 
   const sendMessage = (text) => {
-    const msg = text || input.trim();
-    if (!msg) return;
+    const msg = (text || input).trim();
+    if (!msg || thinking) return;
 
     setInput('');
-    setMessages(prev => [...prev, { id: Date.now(), role: 'user', text: msg }]);
+    setMessages((prev) => [...prev, { id: Date.now(), role: 'user', text: msg }]);
     setThinking(true);
 
     setTimeout(() => {
       const reply = respond(msg);
       setThinking(false);
       if (reply) {
-        setMessages(prev => [...prev, { id: Date.now() + 1, role: 'bot', text: reply }]);
+        setMessages((prev) => [...prev, { id: Date.now() + 1, role: 'bot', text: reply }]);
       }
-    }, 600 + Math.random() * 400);
+    }, 450 + Math.random() * 300);
   };
 
   const handleKey = (e) => {
@@ -155,67 +105,52 @@ const Chatbot = () => {
     }
   };
 
-  // Simple markdown-like bold rendering
   const renderText = (text) => {
     const parts = text.split(/\*\*(.+?)\*\*/g);
     return parts.map((part, i) =>
-      i % 2 === 1 ? <strong key={i}>{part}</strong> : part.split('\n').map((line, j) => (
-        <span key={j}>{line}{j < part.split('\n').length - 1 && <br />}</span>
-      ))
+      i % 2 === 1 ? (
+        <strong key={i}>{part}</strong>
+      ) : (
+        part.split('\n').map((line, j, arr) => (
+          <React.Fragment key={j}>
+            {line}
+            {j < arr.length - 1 && <br />}
+          </React.Fragment>
+        ))
+      )
     );
   };
 
   return (
     <>
-      {/* FAB */}
       <button
         className="chatbot-fab"
-        onClick={() => setOpen(o => !o)}
-        aria-label="Open AI chatbot"
+        onClick={() => setOpen((o) => !o)}
+        aria-label={open ? 'Close AI assistant' : 'Open AI assistant'}
       >
-        {showBadge && <span className="chatbot-badge">1</span>}
-        {open ? (
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-            <line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" />
-          </svg>
-        ) : (
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M12 2v3" />
-            <circle cx="12" cy="2" r="1" fill="currentColor" />
-            <rect x="4" y="5" width="16" height="12" rx="4" />
-            <circle cx="9" cy="10" r="1.5" fill="currentColor" />
-            <circle cx="15" cy="10" r="1.5" fill="currentColor" />
-            <path d="M9 14h6" />
-            <path d="M2 10v2" />
-            <path d="M22 10v2" />
-          </svg>
-        )}
+        {showBadge && !open && <span className="chatbot-badge">1</span>}
+        {open ? <X size={22} /> : <Bot size={24} />}
       </button>
 
-      {/* Chat Window */}
       {open && (
-        <div className="chatbot-window">
-          {/* Header */}
+        <div className="chatbot-window" role="dialog" aria-label="Vivek AI Assistant">
           <div className="chatbot-header">
             <div className="chatbot-header-info">
-              <div className="chatbot-avatar">🤖</div>
+              <div className="chatbot-avatar">AI</div>
               <div>
-                <div className="chatbot-name">Vivek's AI Assistant</div>
+                <div className="chatbot-name">Vivek's Portfolio Copilot</div>
                 <div className="chatbot-status">
-                  <span className="chatbot-status-dot" /> Online
+                  <span className="chatbot-status-dot" /> Synced with Resume
                 </div>
               </div>
             </div>
-            <button className="chatbot-close-btn" onClick={() => setOpen(false)}>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                <line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" />
-              </svg>
+            <button className="chatbot-close-btn" onClick={() => setOpen(false)} aria-label="Close chat">
+              <X size={16} />
             </button>
           </div>
 
-          {/* Messages */}
           <div className="chatbot-messages">
-            {messages.map(msg => (
+            {messages.map((msg) => (
               <div key={msg.id} className={`chat-msg chat-msg-${msg.role}`}>
                 <div className="chat-bubble">{renderText(msg.text)}</div>
               </div>
@@ -223,46 +158,39 @@ const Chatbot = () => {
             {thinking && (
               <div className="chat-msg chat-msg-bot">
                 <div className="chat-bubble chat-thinking">
-                  <span /><span /><span />
+                  <span />
+                  <span />
+                  <span />
                 </div>
               </div>
             )}
             <div ref={messagesEndRef} />
           </div>
 
-          {/* Quick suggestions */}
           <div className="chatbot-suggestions">
-            {SUGGESTIONS.map(s => (
-              <button
-                key={s}
-                className="chat-suggestion"
-                onClick={() => sendMessage(s)}
-              >
+            {SUGGESTIONS.map((s) => (
+              <button key={s} className="chat-suggestion" onClick={() => sendMessage(s)}>
                 {s}
               </button>
             ))}
           </div>
 
-          {/* Input */}
           <div className="chatbot-input-area">
             <input
               ref={inputRef}
               className="chatbot-input"
-              placeholder="Ask anything about Vivek..."
+              placeholder="Ask about CodeMind, SafeOps, skills..."
               value={input}
-              onChange={e => setInput(e.target.value)}
+              onChange={(e) => setInput(e.target.value)}
               onKeyDown={handleKey}
             />
             <button
               className="chatbot-send"
               onClick={() => sendMessage()}
               disabled={!input.trim() || thinking}
-              aria-label="Send"
+              aria-label="Send message"
             >
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                <line x1="22" y1="2" x2="11" y2="13" />
-                <polygon points="22 2 15 22 11 13 2 9 22 2" />
-              </svg>
+              <Send size={15} />
             </button>
           </div>
         </div>

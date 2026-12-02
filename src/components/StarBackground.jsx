@@ -1,167 +1,171 @@
-import React, { useEffect, useRef, useCallback } from 'react';
+import React, { useEffect, useRef } from 'react';
 
 const StarBackground = () => {
   const canvasRef = useRef(null);
   const mouseRef = useRef({ x: -1000, y: -1000 });
 
-  const handleMouseMove = useCallback((e) => {
-    mouseRef.current = { x: e.clientX, y: e.clientY };
-  }, []);
-
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let raf;
-    let W, H;
+    let W = 0;
+    let H = 0;
+    let dpr = Math.min(window.devicePixelRatio || 1, 2);
 
     const resize = () => {
-      W = canvas.width = window.innerWidth;
-      H = canvas.height = window.innerHeight;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = window.innerWidth;
+      H = window.innerHeight;
+      canvas.width = W * dpr;
+      canvas.height = H * dpr;
+      canvas.style.width = `${W}px`;
+      canvas.style.height = `${H}px`;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
+
+    const onMouseMove = (e) => {
+      mouseRef.current = { x: e.clientX, y: e.clientY };
+    };
+
     resize();
     window.addEventListener('resize', resize);
-    window.addEventListener('mousemove', handleMouseMove);
+    window.addEventListener('mousemove', onMouseMove, { passive: true });
 
-    // Stars
-    const stars = Array.from({ length: 100 }, () => ({
-      x: Math.random(), y: Math.random(),
-      r: Math.random() * 1.3 + 0.2,
-      a: Math.random() * 0.5 + 0.08,
-      speed: Math.random() * 0.005 + 0.002,
+    // Ambient subtle stars
+    const stars = Array.from({ length: 75 }, () => ({
+      x: Math.random(),
+      y: Math.random(),
+      r: Math.random() * 1.15 + 0.25,
+      a: Math.random() * 0.45 + 0.08,
+      speed: Math.random() * 0.004 + 0.0015,
       dir: Math.random() > 0.5 ? 1 : -1,
     }));
 
-    // Ambient glow orbs
-    const orbs = [
-      { x: 0.12, y: 0.18, r: 250, color: '34,211,238', a: 0.035 },
-      { x: 0.88, y: 0.72, r: 200, color: '167,139,250', a: 0.03 },
-      { x: 0.5, y: 0.92, r: 180, color: '232,93,93', a: 0.025 },
-    ];
-
-    // Network nodes
-    const nodes = Array.from({ length: 22 }, () => ({
-      x: Math.random() * W, y: Math.random() * H,
-      vx: (Math.random() - 0.5) * 0.28,
-      vy: (Math.random() - 0.5) * 0.28,
-      r: Math.random() * 1.6 + 0.5,
-      color: ['34,211,238', '167,139,250', '232,93,93'][Math.floor(Math.random() * 3)],
+    // Floating neural nodes
+    const palette = ['56,189,248', '167,139,250', '52,211,153'];
+    const nodes = Array.from({ length: 24 }, (_, idx) => ({
+      x: Math.random() * W,
+      y: Math.random() * H,
+      vx: (Math.random() - 0.5) * 0.22,
+      vy: (Math.random() - 0.5) * 0.22,
+      r: Math.random() * 1.5 + 0.8,
+      color: palette[idx % palette.length],
     }));
 
-    // Subtle hex grid
-    const drawHexGrid = () => {
-      ctx.save();
-      ctx.strokeStyle = 'rgba(34,211,238,0.012)';
-      ctx.lineWidth = 0.5;
-      const size = 50;
-      const h = size * Math.sqrt(3);
-      for (let row = -1; row < H / h + 1; row++) {
-        for (let col = -1; col < W / (size * 1.5) + 1; col++) {
-          const cx = col * size * 1.5;
-          const cy = row * h + (col % 2 ? h / 2 : 0);
-          ctx.beginPath();
-          for (let i = 0; i < 6; i++) {
-            const angle = (Math.PI / 3) * i - Math.PI / 6;
-            const px = cx + size * 0.5 * Math.cos(angle);
-            const py = cy + size * 0.5 * Math.sin(angle);
-            if (i === 0) ctx.moveTo(px, py);
-            else ctx.lineTo(px, py);
-          }
-          ctx.closePath();
-          ctx.stroke();
+    const drawDotGrid = () => {
+      ctx.fillStyle = 'rgba(148, 163, 184, 0.065)';
+      const step = 44;
+      for (let x = step / 2; x < W; x += step) {
+        for (let y = step / 2; y < H; y += step) {
+          ctx.fillRect(x, y, 1, 1);
         }
       }
-      ctx.restore();
     };
 
-    let frame = 0;
-    const draw = () => {
+    const renderFrame = () => {
       ctx.clearRect(0, 0, W, H);
-      frame++;
+      drawDotGrid();
 
-      // Hex grid
-      drawHexGrid();
+      // Subtle atmospheric aurora blobs
+      const blobs = [
+        { x: W * 0.14, y: H * 0.16, r: 340, color: '56,189,248', a: 0.055 },
+        { x: W * 0.86, y: H * 0.25, r: 300, color: '167,139,250', a: 0.04 },
+        { x: W * 0.55, y: H * 0.88, r: 320, color: '52,211,153', a: 0.032 },
+      ];
 
-      // Ambient orbs
-      orbs.forEach(o => {
-        const grad = ctx.createRadialGradient(o.x * W, o.y * H, 0, o.x * W, o.y * H, o.r);
-        grad.addColorStop(0, `rgba(${o.color},${o.a})`);
+      for (const b of blobs) {
+        const grad = ctx.createRadialGradient(b.x, b.y, 0, b.x, b.y, b.r);
+        grad.addColorStop(0, `rgba(${b.color},${b.a})`);
         grad.addColorStop(1, 'transparent');
         ctx.fillStyle = grad;
         ctx.beginPath();
-        ctx.arc(o.x * W, o.y * H, o.r, 0, Math.PI * 2);
-        ctx.fill();
-      });
-
-      // Mouse interactive glow
-      const mx = mouseRef.current.x;
-      const my = mouseRef.current.y;
-      if (mx > 0) {
-        const grad = ctx.createRadialGradient(mx, my, 0, mx, my, 180);
-        grad.addColorStop(0, 'rgba(34,211,238,0.04)');
-        grad.addColorStop(1, 'transparent');
-        ctx.fillStyle = grad;
-        ctx.beginPath();
-        ctx.arc(mx, my, 180, 0, Math.PI * 2);
+        ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
         ctx.fill();
       }
 
-      // Stars
-      stars.forEach(s => {
-        s.a += s.speed * s.dir;
-        if (s.a >= 0.65) s.dir = -1;
-        if (s.a <= 0.04) s.dir = 1;
+      // Interactive cursor aura
+      const mx = mouseRef.current.x;
+      const my = mouseRef.current.y;
+      if (mx > 0 && my > 0) {
+        const grad = ctx.createRadialGradient(mx, my, 0, mx, my, 220);
+        grad.addColorStop(0, 'rgba(56,189,248,0.06)');
+        grad.addColorStop(1, 'transparent');
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(mx, my, 220, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Twinkling stars
+      for (const s of stars) {
+        if (!prefersReduced) {
+          s.a += s.speed * s.dir;
+          if (s.a >= 0.55) s.dir = -1;
+          if (s.a <= 0.06) s.dir = 1;
+        }
         ctx.beginPath();
         ctx.arc(s.x * W, s.y * H, s.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(255,255,255,${s.a})`;
+        ctx.fillStyle = `rgba(248,250,252,${s.a})`;
         ctx.fill();
-      });
+      }
 
-      // Network
-      nodes.forEach(n => {
-        n.x += n.vx; n.y += n.vy;
-        if (n.x < 0 || n.x > W) n.vx *= -1;
-        if (n.y < 0 || n.y > H) n.vy *= -1;
+      // Neural constellation nodes + edges
+      for (const n of nodes) {
+        if (!prefersReduced) {
+          n.x += n.vx;
+          n.y += n.vy;
+          if (n.x < 0 || n.x > W) n.vx *= -1;
+          if (n.y < 0 || n.y > H) n.vy *= -1;
+        }
         ctx.beginPath();
         ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(${n.color},0.3)`;
+        ctx.fillStyle = `rgba(${n.color},0.32)`;
         ctx.fill();
-      });
+      }
 
       for (let i = 0; i < nodes.length; i++) {
         for (let j = i + 1; j < nodes.length; j++) {
           const dx = nodes[i].x - nodes[j].x;
           const dy = nodes[i].y - nodes[j].y;
-          const d = Math.sqrt(dx * dx + dy * dy);
-          if (d < 150) {
-            const a = (1 - d / 150) * 0.07;
+          const dist = Math.hypot(dx, dy);
+          if (dist < 155) {
+            const alpha = (1 - dist / 155) * 0.09;
             ctx.beginPath();
             ctx.moveTo(nodes[i].x, nodes[i].y);
             ctx.lineTo(nodes[j].x, nodes[j].y);
-            ctx.strokeStyle = `rgba(34,211,238,${a})`;
-            ctx.lineWidth = 0.6;
+            ctx.strokeStyle = `rgba(56,189,248,${alpha})`;
+            ctx.lineWidth = 0.7;
             ctx.stroke();
           }
         }
       }
 
-      raf = requestAnimationFrame(draw);
+      if (!prefersReduced) {
+        raf = requestAnimationFrame(renderFrame);
+      }
     };
 
-    draw();
+    renderFrame();
+
     return () => {
       cancelAnimationFrame(raf);
       window.removeEventListener('resize', resize);
-      window.removeEventListener('mousemove', handleMouseMove);
+      window.removeEventListener('mousemove', onMouseMove);
     };
-  }, [handleMouseMove]);
+  }, []);
 
   return (
     <canvas
       ref={canvasRef}
+      aria-hidden="true"
       style={{
-        position: 'fixed', inset: 0, zIndex: 0, pointerEvents: 'none',
-        background: 'linear-gradient(160deg, #030306 0%, #060610 40%, #0a0810 100%)',
+        position: 'fixed',
+        inset: 0,
+        zIndex: 0,
+        pointerEvents: 'none',
+        background: 'radial-gradient(circle at 50% 0%, #0d1220 0%, #070910 55%, #05060b 100%)',
       }}
     />
   );
