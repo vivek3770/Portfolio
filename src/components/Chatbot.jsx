@@ -9,7 +9,7 @@ const respond = (input) => {
     return "Hey there! 👋 I'm Vivek's AI assistant. Ask me about his **CodeMind paper**, **projects** (CodeMind, SafeOps AI, AgentDebate), **experience**, **skills**, or how to contact him!";
   }
   if (/who (are you|is this|is vivek)/.test(q) || q === 'about') {
-    return "Vivek Kumar is a B.Tech CSE student (2023–2027) at AKGEC, Ghaziabad specializing in **AI/ML, Generative AI, Agentic AI Workflows, and Backend Development**. He's the first author of an accepted conference paper on CodeMind, Top 20% in the Amazon ML Challenge 2025 (80,000+ participants), and has solved 400+ DSA problems.";
+    return "Vivek Kumar is a B.Tech CSE student (2023–2027) at AKGEC, Ghaziabad specializing in **AI/ML, Generative AI, Agentic AI Workflows, and Backend Development**. He's the first author of an accepted conference paper on CodeMind, Top 5% in the Amazon ML Challenge 2025 (80,000+ participants), and has solved 400+ DSA problems.";
   }
   if (/paper|publish|publication|research|devign|roc|auc|leakage/.test(q)) {
     return "**CodeMind Research Paper** (First Author, accepted for presentation on 12 Dec 2026):\n• Co-authors: S. Jaiswal, S. Pandey, V. K. Shukla & A. Kumar.\n• Built a leakage-free CodeBERT + RAG engine (21,984 functions, 768-d embeddings) achieving **61.44% ROC-AUC** across 6 detectors at **7.9 ms/function** on a Tesla T4.\n• Cleaned Devign to **27,163 functions** with commit-grouped splits, revealing TF-IDF leakage (accuracy dropped from 61.06% to 51.32%).";
@@ -18,10 +18,10 @@ const respond = (input) => {
     return "Vivek's experience includes:\n• **Campus Sutras** — Generative AI Training (Jun–Jul 2026): 40-hr ML/DL/NLP/LLM/RAG/Agentic AI program using PyTorch, TensorFlow, LangChain & LangGraph.\n• **InAmigos Foundation** — AI Web Development Intern (Jun 2026): Built healthcare & NGO websites with Lovable, Wix & Figma Sites.\n• **CodeSoft** — Data Science Intern (Jul–Aug 2025): Built Pandas/scikit-learn ML pipelines and evaluated Random Forest & XGBoost models.";
   }
   if (/skill|tech|stack|language|tool|framework|know/.test(q)) {
-    return "Vivek's stack spans:\n• **AI/ML**: PyTorch, Scikit-learn, TensorFlow, CodeBERT, XGBoost, LightGBM, Hugging Face Transformers, NLP, YOLOv8, OpenCV, NetworkX\n• **GenAI & Agents**: LLMs, RAG, LangGraph, LangChain, ChromaDB, Gemini API, Embeddings, Prompt Engineering, Model Evaluation\n• **Languages**: Python, Java, C, SQL, JavaScript\n• **Backend & DB**: FastAPI, REST APIs, WebSockets, React, PostgreSQL, MongoDB, MySQL, SQLite, Postman\n• **Cloud & DevOps**: AWS (Lambda, S3), Docker, Git, GitHub, HF Spaces, Render, Vercel\n• **Core CS**: DSA (400+ solved), OOP, DBMS, Operating Systems, Computer Networks";
+    return "Vivek's stack spans:\n• **AI/ML**: PyTorch, Scikit-learn, TensorFlow, Hugging Face Transformers, NumPy, Pandas, OpenCV, NLP\n• **GenAI & Agents**: LLMs, RAG Pipelines, LangGraph, LangChain, ChromaDB, Gemini API, Hugging Face Inference, Prompt Engineering\n• **Languages**: Python, Java, C, SQL, JavaScript\n• **Backend & DB**: FastAPI, REST APIs, WebSockets, React, PostgreSQL, MongoDB, MySQL, SQLite, Postman\n• **Cloud & DevOps**: AWS (Lambda, S3), Docker, Git, GitHub, HF Spaces, Render, Vercel\n• **Core CS**: DSA (400+ solved), OOP, DBMS, Operating Systems, Computer Networks";
   }
   if (/project|build|creat/.test(q)) {
-    return "Vivek's 4 flagship projects:\n1. **CodeMind** — Full Stack Agentic IDE + CodeBERT/RAG vulnerability detector & Docker sandbox\n2. **SafeOps AI** — Multi-Agent Industrial Safety Platform (5 LangGraph agents, YOLOv8, LSTM, NetworkX, OISD/OSHA RAG)\n3. **AgentDebate** — Real-time Multi-Agent LLM Debate & 5-dim Gemini Judge via WebSockets\n4. **Multimodal Price Predictor** — Amazon ML Challenge Top 20% (BERT + ResNet + LightGBM)";
+    return "Vivek's 4 flagship projects:\n1. **CodeMind** — Full Stack Agentic IDE + CodeBERT/RAG vulnerability detector & Docker sandbox\n2. **SafeOps AI** — Multi-Agent Industrial Safety Platform (5 LangGraph agents, YOLOv8, LSTM, NetworkX, OISD/OSHA RAG)\n3. **AgentDebate** — Real-time Multi-Agent LLM Debate & 5-dim Gemini Judge via WebSockets\n4. **Multimodal Price Predictor** — Amazon ML Challenge Top 5% (BERT + ResNet + LightGBM)";
   }
   if (/codemind|ide/.test(q)) {
     return "**CodeMind** (`github.com/vivek3770/CodeMind`) is an AI-powered web IDE built with FastAPI, React, Gemini 2.5 Flash, CodeBERT + RAG, SQLite, and Docker. It features code review, vulnerability analysis, cyclomatic/Halstead complexity metrics, Docker-isolated execution, a line-by-line Python tracer, and 14 algorithm visualizers.";
@@ -33,7 +33,7 @@ const respond = (input) => {
     return "**AgentDebate** orchestrates two LLM-based Pro/Con debaters and an independent Gemini judge across configurable opening, rebuttal, and closing phases with real-time WebSocket token streaming, multi-provider retry/fallback, and 5-dimensional scoring (logic, evidence, rhetoric, rebuttal strength, clarity).";
   }
   if (/amazon|price|predict|ml challenge|multimodal/.test(q)) {
-    return "**Multimodal Price Predictor** (`github.com/vivek3770/Amazon_ML_Challenge`) placed **Top 20% among 80,000+ participants** in the Amazon ML Challenge 2025 using a dual-tower BERT + ResNet architecture fused with a LightGBM ensemble.";
+    return "**Multimodal Price Predictor** (`github.com/vivek3770/Amazon_ML_Challenge`) placed **Top 5% among 80,000+ participants** in the Amazon ML Challenge 2025 using a dual-tower BERT + ResNet architecture fused with a LightGBM ensemble.";
   }
   if (/cert|certif|oracle|infosys|simplilearn/.test(q)) {
     return "Vivek's verified certifications:\n• **Oracle Cloud Infrastructure Certified AI Foundations Associate** (Jun 2026)\n• **Learn AI with TensorFlow** — Infosys Springboard (Apr 2026)\n• **Mastering OOPs with Python** — Infosys Springboard (Apr 2026)\n• **Machine Learning Using Python** — Simplilearn (Jan 2026)";

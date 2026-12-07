@@ -36,7 +36,7 @@ export const HERO_ROLES = [
 
 export const HERO_METRICS = [
   { value: '61.44%', label: 'CodeMind ROC-AUC', accent: 'cyan' },
-  { value: 'Top 20%', label: 'Amazon ML · 80K+', accent: 'gold' },
+  { value: 'Top 5%', label: 'Amazon ML · 80K+', accent: 'gold' },
   { value: '400+', label: 'DSA Problems Solved', accent: 'emerald' },
   { value: '1st Author', label: 'Accepted Paper', accent: 'violet' },
 ];
@@ -48,7 +48,7 @@ export const TERMINAL_TABS = {
     { type: 'kv', key: 'degree', val: '"B.Tech CSE @ AKGEC (2023–2027)"', valType: 'str' },
     { type: 'kv', key: 'cgpa', val: '7.75 / 10.0', valType: 'num' },
     { type: 'kv', key: 'location', val: '"Delhi, India"', valType: 'str' },
-    { type: 'kv', key: 'coreStack', val: '["PyTorch", "LangGraph", "FastAPI", "Docker"]', valType: 'arr' },
+    { type: 'kv', key: 'coreStack', val: '["Python", "FastAPI", "PyTorch", "LangChain", "LangGraph"]', valType: 'arr' },
     { type: 'kv', key: 'openTo', val: '"AI/ML Roles · Backend · Research"', valType: 'str' },
   ],
   'research.bib': [
@@ -125,7 +125,7 @@ export const EDUCATION = {
 export const ACHIEVEMENTS = [
   {
     title: 'Amazon ML Challenge 2025',
-    badge: 'Top 20% · 80,000+ Participants',
+    badge: 'Top 5% · 80,000+ Participants',
     desc: 'Built a multimodal dual-tower neural + LightGBM ensemble fusing product imagery and text embeddings.',
     link: LINKS.multimodal,
     accent: '#f59e0b',
@@ -170,15 +170,10 @@ export const SKILL_CATEGORIES = [
       { name: 'Scikit-learn', icon: SI('scikitlearn', 'f7931e') },
       { name: 'TensorFlow', icon: SI('tensorflow', 'ff6f00') },
       { name: 'Hugging Face Transformers', icon: SI('huggingface', 'ffd21e') },
-      { name: 'CodeBERT', icon: null },
-      { name: 'XGBoost', icon: null },
-      { name: 'LightGBM', icon: null },
       { name: 'NumPy', icon: SI('numpy', '4dabcf') },
       { name: 'Pandas', icon: SI('pandas', 'a78bfa') },
-      { name: 'YOLOv8', icon: null },
       { name: 'OpenCV', icon: SI('opencv', '5c3ee8') },
       { name: 'NLP', icon: null },
-      { name: 'NetworkX', icon: null },
     ],
   },
   {
@@ -191,12 +186,9 @@ export const SKILL_CATEGORIES = [
       { name: 'LangGraph', icon: null },
       { name: 'LangChain', icon: SI('langchain', '34d399') },
       { name: 'ChromaDB', icon: null },
-      { name: 'Embeddings (768-d)', icon: null },
-      { name: 'Multi-Agent Orchestration', icon: null },
       { name: 'Gemini API', icon: SI('googlegemini', '38bdf8') },
       { name: 'Hugging Face Inference', icon: SI('huggingface', 'ffd21e') },
       { name: 'Prompt Engineering', icon: null },
-      { name: 'Model Evaluation', icon: null },
     ],
   },
   {
@@ -251,8 +243,6 @@ export const SKILL_CATEGORIES = [
       { name: 'DBMS', icon: null },
       { name: 'Operating Systems', icon: null },
       { name: 'Computer Networks', icon: null },
-      { name: 'Async & WebSocket Systems', icon: null },
-      { name: 'Leakage-Free ML Benchmarking', icon: null },
     ],
   },
 ];
@@ -320,10 +310,10 @@ export const PROJECTS = [
     number: '04',
     id: 'multimodal',
     title: 'Multimodal Price Predictor',
-    subtitle: 'Amazon ML Challenge 2025 · Top 20%',
+    subtitle: 'Amazon ML Challenge 2025 · Top 5%',
     image: '/assets/projects/multimodal.jpg',
     accent: '#f59e0b',
-    metricBadge: 'Top 20% / 80,000+ Teams',
+    metricBadge: 'Top 5% / 80,000+ Teams',
     shortDesc:
       'Dual-tower multimodal pricing architecture fusing BERT text representations and ResNet visual embeddings into a tuned LightGBM ensemble across massive e-commerce catalogs.',
     tech: ['PyTorch', 'BERT', 'ResNet', 'LightGBM', 'Scikit-Learn'],
@@ -331,7 +321,7 @@ export const PROJECTS = [
     architecture: [
       'Extracted dense semantic text embeddings using transformer encoders alongside ResNet visual feature vectors from product imagery.',
       'Aligned and fused heterogeneous text + image modalities with engineered catalog metadata features.',
-      'Trained a LightGBM ensemble with cross-validated hyperparameter tuning, placing in the Top 20% nationally out of 80,000+ participants.',
+      'Trained a LightGBM ensemble with cross-validated hyperparameter tuning, placing in the Top 5% nationally out of 80,000+ participants.',
     ],
   },
 ];
